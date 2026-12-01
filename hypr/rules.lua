@@ -28,3 +28,6 @@ hl.window_rule({
     match   = { class = "^Alacritty$" },
     opacity = "1.0 0.85",
 })
+
+hl.layer_rule({ match = { namespace = "mpvpaper" }, no_anim = true })
+hl.layer_rule({ match = { namespace = "hyprpaper" }, no_anim = true })

@@ -38,6 +38,7 @@
         // "memory",
         "wireplumber",
         "custom/mic",
+        "custom/powermode",
         "battery",
         "custom/backlight",
         "network",
@@ -170,6 +171,15 @@
         "format-icons": ["▁", "▂", "▃", "▄", "▅", "▆", "▇", "█"],
         "states": { "warning": 30, "critical": 15 },
         "tooltip-format": "{timeTo}\nHealth: {health}%"
+    },
+
+    "custom/powermode": {
+        "exec": "~/.config/hypr/scripts/power-mode.fish status",
+        "return-type": "json",
+        "interval": 5,
+        "signal": 10,
+        "on-click": "~/.config/hypr/scripts/power-mode.fish toggle",
+        "tooltip": true
     },
 
     "custom/backlight": {

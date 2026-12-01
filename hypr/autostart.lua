@@ -1,43 +1,27 @@
--- ── Wallpaper mode ──────────────────────────────────────────────────────────
--- "static"  → hyprpaper, image on both monitors
--- "animated" → mpvpaper, video on eDP-2 only (HDMI-A-1 stays static via hyprpaper)
-local WALLPAPER_MODE = "static"
-
-local WALLPAPER_IMAGE = "/home/shadow_angel/Pictures/Wallpapers/wallpaper.jpg"
-local WALLPAPER_VIDEO = "/home/shadow_angel/Pictures/Wallpapers/animated.mp4"
-
 local function start_wallpaper()
-
-    if WALLPAPER_MODE == "animated" then
-        -- hyprpaper handles the static monitor (HDMI-A-1)
-        local configFile = io.open(os.getenv("HOME") .. "/.config/hypr/hyprpaper.conf", "w")
-        if configFile then
-            configFile:write("wallpaper {\n")
-            configFile:write("    monitor = HDMI-A-1\n")
-            configFile:write("    path = " .. WALLPAPER_IMAGE .. "\n")
-            configFile:write("    fit_mode = cover\n")
-            configFile:write("}\n")
-            configFile:write("splash = false\n")
-            configFile:write("ipc = true\n")
-            configFile:close()
-        end
-        hl.exec_cmd("sleep 2 && hyprpaper &")
-        hl.exec_cmd("sleep 1 && mpvpaper -o 'loop no-audio hwdec=auto' eDP-2 " .. WALLPAPER_VIDEO .. " &")
-        else
-        -- static: one wallpaper for every monitor, whatever the connector is called
-        local configFile = io.open(os.getenv("HOME") .. "/.config/hypr/hyprpaper.conf", "w")
-        if configFile then
-            configFile:write("wallpaper {\n")
-            configFile:write("    monitor =\n")
-            configFile:write("    path = " .. WALLPAPER_IMAGE .. "\n")
-            configFile:write("    fit_mode = cover\n")
-            configFile:write("}\n")
-            configFile:write("splash = false\n")
-            configFile:write("ipc = true\n")
-            configFile:close()
-        end
-        hl.exec_cmd("sleep 2 && hyprpaper &")
+    local home = os.getenv("HOME")
+    local img = home .. "/Pictures/Wallpapers/wallpaper.jpg"
+    local f = io.open(home .. "/.config/hypr/current-wallpaper", "r")
+    if f then
+        local line = f:read("*l")
+        f:close()
+        if line and line ~= "" then img = line end
     end
+
+    local configFile = io.open(home .. "/.config/hypr/hyprpaper.conf", "w")
+    if configFile then
+        configFile:write("wallpaper {\n")
+        configFile:write("    monitor =\n")
+        configFile:write("    path = " .. img .. "\n")
+        configFile:write("    fit_mode = cover\n")
+        configFile:write("}\n")
+        configFile:write("splash = false\n")
+        configFile:write("ipc = true\n")
+        configFile:close()
+    end
+    hl.exec_cmd("sleep 2 && hyprpaper &")
+    -- applies saved mode (static or animated) once hyprpaper is up
+    hl.exec_cmd(home .. "/.config/hypr/scripts/wallpaper.fish apply")
 end
 
 hl.on("hyprland.start", function()
@@ -50,13 +34,11 @@ hl.on("hyprland.start", function()
     hl.exec_cmd("swaync &")
     hl.exec_cmd("swayosd-server -s ~/.config/swayosd/style.css --config ~/.config/swayosd/config.toml &")
 
-    -- Audio
-    -- hl.exec_cmd("wpctl set-volume @DEFAULT_AUDIO_SINK@   18%")
-    -- hl.exec_cmd("wpctl set-volume @DEFAULT_AUDIO_SOURCE@ 30%")
-
     -- Keyboard RGB
     hl.exec_cmd("sh -c \"echo '1b003a,1b003a,1b003a,1b003a,100' | sudo tee /sys/devices/platform/acer-wmi/four_zoned_kb/per_zone_mode\"")
     start_wallpaper()
+    hl.exec_cmd("~/.config/hypr/scripts/power-mode.fish boot")
+    hl.exec_cmd("~/.config/hypr/scripts/power-watch.fish &")
 
     hl.exec_cmd("waybar &")
     hl.exec_cmd("wl-paste --type text  --watch cliphist store &")
