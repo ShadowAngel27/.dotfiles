@@ -1,0 +1,16 @@
+@import "/home/shadow_angel/.config/rofi/spotlight.rasi"
+
+window {
+    border-color: #ed1c24;
+}
+
+inputbar {
+    children: [ textbox-gpu, entry ];
+}
+
+textbox-gpu {
+    expand:     false;
+    str:        "AMD";
+    text-color: #ed1c24;
+    vertical-align: 0.5;
+}

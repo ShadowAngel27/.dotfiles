@@ -1,5 +1,5 @@
 #!/usr/bin/env fish
-# usage: power-mode.fish apply | toggle | status | boot
+# usage: power-mode.fish apply | plug | toggle | status | boot
 set cfg ~/.config/hypr
 set flag $cfg/eco-active
 set override $cfg/power-override
@@ -8,30 +8,37 @@ set ac (cat /sys/class/power_supply/ACAD/online 2>/dev/null)
 if test "$argv[1]" = status
     if test -f $flag
         if test -f $override
-            echo '{"text":"[ECO]","tooltip":"Eco mode (forced). Click for auto","class":"eco"}'
+            echo '{"text":"[ECO]","tooltip":"Eco mode (manual). Click to switch to normal","class":"eco"}'
         else
-            echo '{"text":"[ECO]","tooltip":"Eco mode (on battery). Click to force eco","class":"eco"}'
+            echo '{"text":"[ECO]","tooltip":"Eco mode (automatic, on battery). Click to switch to normal","class":"eco"}'
         end
     else
-        echo '{"text":"[FULL]","tooltip":"Normal mode. Eco starts on battery. Click to force eco","class":"full"}'
+        if test -f $override
+            echo '{"text":"[FULL]","tooltip":"Normal mode (manual). Click to switch to eco","class":"full"}'
+        else
+            echo '{"text":"[FULL]","tooltip":"Normal mode (automatic). Click to switch to eco","class":"full"}'
+        end
     end
     exit 0
 end
 
-if test "$argv[1]" = boot
-    rm -f $flag $override
-end
-
-if test "$argv[1]" = toggle
-    if test -f $override
-        rm $override
-    else
-        touch $override
-    end
+switch "$argv[1]"
+    case boot
+        rm -f $flag $override
+    case plug
+        rm -f $override
+    case toggle
+        if test -f $flag
+            echo full > $override
+        else
+            echo eco > $override
+        end
 end
 
 set want_eco 0
-if test "$ac" != 1; or test -f $override
+if test -f $override
+    test (cat $override) = eco; and set want_eco 1
+else if test "$ac" != 1
     set want_eco 1
 end
 

@@ -1,12 +1,12 @@
 -- ── Apps ─────────────────────────────────────────────────────────────────────
-hl.bind("SUPER + SPACE", hl.dsp.exec_cmd("rofi -show drun -modi drun -theme ~/.config/rofi/spotlight.rasi"))
+hl.bind("SUPER + SPACE", hl.dsp.exec_cmd("rofi -show drun -modi drun -theme ~/.config/rofi/spotlight-amd.rasi"))
 hl.bind("SUPER + Q", hl.dsp.exec_cmd("alacritty"))
 hl.bind("SUPER + B",         hl.dsp.exec_cmd("firefox"))
 hl.bind("SUPER + E",         hl.dsp.exec_cmd("thunar"))
 hl.bind("SUPER + SHIFT + E", hl.dsp.exec_cmd("alacritty -e yazi"))
 hl.bind("SUPER + D", hl.dsp.exec_cmd("vesktop"))
 hl.bind("SUPER + SHIFT + W", hl.dsp.exec_cmd("~/.config/hypr/scripts/wallpaper.fish next"))
-hl.bind("SUPER + G", hl.dsp.exec_cmd("steam steam://rungameid/404790"))
+hl.bind("SUPER + G", hl.dsp.exec_cmd("prime-run steam steam://rungameid/404790"))
 hl.bind("SUPER + V", hl.dsp.exec_cmd("bash -c 'cliphist list | rofi -dmenu -display-columns 2 -theme ~/.config/rofi/cliphist.rasi | cliphist decode | wl-copy'"))
 
 -- ── Screenshots ───────────────────────────────────────────────────────────────
@@ -83,3 +83,4 @@ hl.bind("XF86AudioPlay",        hl.dsp.exec_cmd("playerctl play-pause"), { locke
 hl.bind("XF86AudioNext",        hl.dsp.exec_cmd("playerctl next"),       { locked = true })
 hl.bind("XF86AudioPrev",        hl.dsp.exec_cmd("playerctl previous"),   { locked = true })
 hl.bind("XF86AudioStop",        hl.dsp.exec_cmd("playerctl stop"),       { locked = true })hl.bind("SUPER + CTRL + SHIFT + W", hl.dsp.exec_cmd("~/.config/hypr/scripts/wallpaper.fish toggle"))
+hl.bind("SUPER + ALT + SPACE", hl.dsp.exec_cmd("env __NV_PRIME_RENDER_OFFLOAD=1 __VK_LAYER_NV_optimus=NVIDIA_only __GLX_VENDOR_LIBRARY_NAME=nvidia rofi -show drun -modi drun -theme ~/.config/rofi/spotlight-nvidia.rasi"))

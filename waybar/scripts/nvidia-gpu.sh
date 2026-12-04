@@ -6,6 +6,13 @@ if ! command -v nvidia-smi &>/dev/null; then
     exit 0
 fi
 
+# if the GPU is asleep, do not wake it up with nvidia-smi
+status=$(cat /sys/bus/pci/devices/0000:01:00.0/power/runtime_status 2>/dev/null)
+if [[ "$status" == "suspended" ]]; then
+    printf '{"text":"NVGPU sleep","tooltip":"NVIDIA GPU is asleep (saving battery)","class":"normal"}\n'
+    exit 0
+fi
+
 read -r usage temp vram_used vram_total < <(
     nvidia-smi --query-gpu=utilization.gpu,temperature.gpu,memory.used,memory.total \
                --format=csv,noheader,nounits | tr -d ' ' | tr ',' ' '

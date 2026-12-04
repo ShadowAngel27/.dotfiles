@@ -1,0 +1,16 @@
+@import "/home/shadow_angel/.config/rofi/spotlight.rasi"
+
+window {
+    border-color: #76b900;
+}
+
+inputbar {
+    children: [ textbox-gpu, entry ];
+}
+
+textbox-gpu {
+    expand:     false;
+    str:        "NVIDIA";
+    text-color: #76b900;
+    vertical-align: 0.5;
+}
